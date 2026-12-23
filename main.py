@@ -1,5 +1,8 @@
+"""Kitchen perfumery entry: write the inspired-by formula to /output/entry.txt."""
+
 import os
 
+# Fixed output text; keep verbatim so the generated file stays identical.
 TEXT = """Inspired-by Santal 33 - 10 g concentrate (not a replica)
 Top: cardamom EO 0.30 g; alpha-ionone (violet-iris) 0.60 g; Hedione 0.50 g.
 Heart: Javanol 1.80 g; sandalwood EO 1.20 g; Virginia cedarwood EO 0.90 g; Ambroxan 10% in DPG 1.50 g.
@@ -11,6 +14,7 @@ Patch test: spray once on inner forearm, wait 24 h before wearing; stop if redne
 
 
 def main():
+    """Create the output directory and write TEXT unchanged."""
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
